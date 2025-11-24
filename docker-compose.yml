@@ -1,0 +1,24 @@
+# Docker Compose configuration for local development and testing
+
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: warmup-fix-app
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings
+      - ENABLE_DB_WARMUP=${ENABLE_DB_WARMUP:-0}
+      - DJANGO_DEBUG=True
+    volumes:
+      - .:/app
+    command: python manage.py runserver 0.0.0.0:8000
+    
+  test:
+    build: .
+    container_name: warmup-fix-test
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings
+    command: bash test.sh
