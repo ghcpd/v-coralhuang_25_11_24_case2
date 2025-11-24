@@ -1,0 +1,4 @@
+Django>=4.2,<5.0
+PyMySQL>=1.0.2
+pytest>=7.0
+pytest-django>=4.5
